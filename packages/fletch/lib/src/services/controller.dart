@@ -60,6 +60,13 @@ class ControllerOptions {
     _app.delete(fullPath, handler, middleware: middleware);
   }
 
+  /// Registers a `QUERY` handler relative to the controller prefix.
+  void query(String path, RequestHandler handler,
+      {List<MiddlewareHandler>? middleware}) {
+    final fullPath = _joinPaths(path);
+    _app.query(fullPath, handler, middleware: middleware);
+  }
+
   String _joinPaths(String path) {
     if (_prefix.isEmpty) return path;
     if (path.startsWith('/')) path = path.substring(1);

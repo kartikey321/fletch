@@ -15,6 +15,7 @@ class RequestTypes {
   static const String DELETE = 'DELETE';
   static const String OPTIONS = 'OPTIONS';
   static const String HEAD = 'HEAD';
+  static const String QUERY = 'QUERY';
   static const List<String> allTypes = [
     GET,
     POST,
@@ -22,7 +23,8 @@ class RequestTypes {
     PATCH,
     DELETE,
     HEAD,
-    OPTIONS
+    OPTIONS,
+    QUERY,
   ];
 }
 

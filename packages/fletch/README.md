@@ -36,7 +36,7 @@ If you're coming from **Express.js** or **Node.js**, Fletch will feel instantly 
 - Middleware pipeline with global and per-route handlers
 - Server-Sent Events (SSE) for real-time server-to-client streaming
 - Generic streaming support for files and chunked data
-- Full HTTP method support (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS)
+- Full HTTP method support (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS, QUERY)
 - `GetIt`-powered dependency injection (supports async/lazy registrations)
 - Controller abstraction for modular route registration
 - Optional isolated containers for mounting self-contained sub-apps
@@ -213,6 +213,13 @@ app.setErrorHandler((error, req, res) async {
 ## Documentation
 
 Full documentation is available at **[docs.fletch.mahawarkartikey.in](https://docs.fletch.mahawarkartikey.in/)**.
+
+## AI Agent Skills
+
+This package ships an agent skill under `skills/fletch-app-development/` for
+tools that support the Agent Skills format. It is meant for package users and
+covers public Fletch workflows such as app bootstrap, routing, middleware,
+dependency injection, isolated containers, and optional advanced routing.
 
 ## Community
 

@@ -254,6 +254,17 @@ abstract class BaseContainer {
     addRoute(RequestTypes.OPTIONS, path, handler, middleware: middleware);
   }
 
+  /// Registers a QUERY route handler at [path].
+  ///
+  /// `QUERY` is a safe, idempotent method (like `GET`) that carries a
+  /// request body (like `POST`), for queries too large or structured for a
+  /// URL query string. Read the body the same way as for `POST`/`PUT`
+  /// (`await req.body`).
+  void query(String path, RequestHandler handler,
+      {List<MiddlewareHandler>? middleware}) {
+    addRoute(RequestTypes.QUERY, path, handler, middleware: middleware);
+  }
+
   /// Orchestrates the full request lifecycle: building framework abstractions,
   /// resolving routes, executing middleware/handlers and finally flushing the
   /// response (including error handling and session propagation).

@@ -53,6 +53,23 @@ void main() {
       expect(response.body, '{"success":true}');
     });
 
+    test('QUERY / accepts a request body and returns 200', () async {
+      harness.app.query('/', (Request req, Response res) async {
+        final body = await req.body;
+        res.json({'received': body});
+      });
+
+      final response = await harness.send(
+        'QUERY',
+        '/',
+        body: '{"q":"dart"}',
+        headers: {'content-type': 'application/json'},
+      );
+
+      expect(response.statusCode, 200);
+      expect(response.body, '{"received":{"q":"dart"}}');
+    });
+
     test('Unknown route returns 404 with JSON payload', () async {
       final response = await harness.get('/not_found');
 
@@ -214,6 +231,22 @@ class TestServerHarness {
       {Object? body, Map<String, String>? headers}) async {
     await _ensureServer();
     return http.post(_uri(path), body: body, headers: headers);
+  }
+
+  Future<http.Response> send(String method, String path,
+      {Object? body, Map<String, String>? headers}) async {
+    await _ensureServer();
+    final request = http.Request(method, _uri(path));
+    if (body is String) {
+      request.body = body;
+    } else if (body != null) {
+      throw ArgumentError('Unsupported body type: ${body.runtimeType}');
+    }
+    if (headers != null) {
+      request.headers.addAll(headers);
+    }
+    final streamed = await request.send();
+    return http.Response.fromStream(streamed);
   }
 
   Future<void> dispose() async {
