@@ -214,13 +214,6 @@ app.setErrorHandler((error, req, res) async {
 
 Full documentation is available at **[docs.fletch.mahawarkartikey.in](https://docs.fletch.mahawarkartikey.in/)**.
 
-## AI Agent Skills
-
-This package ships an agent skill under `skills/fletch-app-development/` for
-tools that support the Agent Skills format. It is meant for package users and
-covers public Fletch workflows such as app bootstrap, routing, middleware,
-dependency injection, isolated containers, and optional advanced routing.
-
 ## Community
 
 Join the discussion! We have a dedicated Discord server for:

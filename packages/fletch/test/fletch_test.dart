@@ -70,6 +70,16 @@ void main() {
       expect(response.body, '{"received":{"q":"dart"}}');
     });
 
+    test('A QUERY-only route does not match GET', () async {
+      harness.app.query('/search', (Request req, Response res) {
+        res.text('search');
+      });
+
+      final response = await harness.get('/search');
+
+      expect(response.statusCode, 404);
+    });
+
     test('Unknown route returns 404 with JSON payload', () async {
       final response = await harness.get('/not_found');
 
