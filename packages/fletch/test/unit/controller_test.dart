@@ -11,6 +11,7 @@ class TestController extends Controller {
       // Not strictly needed for routing test but good for sanity
       res.text('echo');
     });
+    options.query('/search', (req, res) => res.text('search'));
   }
 }
 
@@ -42,6 +43,16 @@ void main() {
       // Let's rely on finding the route via the router.
       final match = app.router.findRoute('GET', '/api/hello');
       expect(match, isNotNull);
+    });
+
+    test('registers QUERY routes relative to the controller prefix', () async {
+      app.useController('/api', TestController());
+
+      final match = app.router.findRoute('QUERY', '/api/search');
+      expect(match, isNotNull);
+
+      // A QUERY-only route must not match other methods.
+      expect(app.router.findRoute('GET', '/api/search'), isNull);
     });
 
     test('registers routes with correct prefix', () async {

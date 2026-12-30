@@ -36,7 +36,7 @@ If you're coming from **Express.js** or **Node.js**, Fletch will feel instantly 
 - Middleware pipeline with global and per-route handlers
 - Server-Sent Events (SSE) for real-time server-to-client streaming
 - Generic streaming support for files and chunked data
-- Full HTTP method support (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS)
+- Full HTTP method support (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS, QUERY)
 - `GetIt`-powered dependency injection (supports async/lazy registrations)
 - Controller abstraction for modular route registration
 - Optional isolated containers for mounting self-contained sub-apps

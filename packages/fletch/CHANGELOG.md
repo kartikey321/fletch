@@ -5,6 +5,13 @@ All notable changes to fletch will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-12-30
+
+### Added
+- **QUERY HTTP method**
+  - `app.query(path, handler)` / `ControllerOptions.query(path, handler)` register routes for the `QUERY` method (safe and idempotent like `GET`, but body-carrying like `POST`).
+  - `RequestTypes.QUERY` added, and included in `RequestTypes.allTypes` (used as the default CORS `allowedMethods`).
+
 ## [2.3.0] - 2026-04-14
 
 ### Performance
@@ -159,7 +166,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Dependencies**
   - Updated to latest compatible dependency versions.
   - Added new examples to documentation.
-
 
 ## [2.0.4] - 2026-01-01
 
